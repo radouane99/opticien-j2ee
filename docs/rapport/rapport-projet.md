@@ -1,10 +1,15 @@
+![Université Privée de Fès (UPF)](logo-upf.jpg)
+
 # Rapport de Projet J2EE — Projet N°11
 
 ## Opticien : commandes de lunettes
 
+**Établissement :** Université Privée de Fès (UPF)  
+**Filière :** Génie Informatique 4 (GI4)  
 **Module :** Programmation distribuée J2EE / Jakarta EE  
 **Sujet officiel :** Projet 11 — Opticien : commandes de lunettes  
-**Auteur :** Radouane El Asri  
+**Réalisé par :** Radouane El Asri  
+**Encadré par :** Pr. Tarik Hajji  
 **Environnement cible :** Java 17 · Maven 3.9 · Jakarta EE 11 · WildFly 42.0.0.Final · Hibernate 7.4 · H2 Database · Eclipse IDE  
 **Dépôt Git :** `https://github.com/radouane99/opticien-j2ee.git`  
 **Date :** 10 décembre 2026
@@ -211,11 +216,13 @@ Chaque écriture (`save`, `update`, `CommandeService.creerCommande`) ouvre une t
 ![MontureDAO](../screenshots/CP3-dao-jpql/01-monture-dao-jpql.png)
 ![ClientDAO](../screenshots/CP3-dao-jpql/02-client-dao-jpql.png)
 ![CommandeDAO](../screenshots/CP3-dao-jpql/03-commande-dao-transactions.png)
+![SQL Hibernate JPQL](../screenshots/CP3-dao-jpql/04-sql-genere-hibernate-jpql.png)
 
 ### CP4 — Catalogue des montures et filtrage par prix
 ![Catalogue](../screenshots/CP4-catalogue/01-catalogue-montures.png)
 ![Filtre max=1200](../screenshots/CP4-catalogue/02-filtre-prix-max-1200.png)
 ![Filtre invalide](../screenshots/CP4-catalogue/03-filtre-prix-invalide.png)
+![SQL Filtre prix Hibernate](../screenshots/CP2-entities/06-tables-h2-hibernate-ddl.png)
 
 ### CP5 — Commande validée, modèle PRG et refus d'ordonnance invalide
 ![Connexion client](../screenshots/CP5-commandes/01-connexion-client.png)
