@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Configuration JPA 3.2 — Projet 11 : Opticien (commandes de lunettes).
+  Utilise la datasource officielle WildFly/H2 : java:jboss/datasources/ExampleDS
+  avec gestion explicite des transactions (RESOURCE_LOCAL).
+-->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <persistence-unit name="opticienPU" transaction-type="RESOURCE_LOCAL">
+        <non-jta-data-source>java:jboss/datasources/ExampleDS</non-jta-data-source>
+
+        <!-- Les 3 entités JPA officielles du CP2 (Ordonnance est @Embeddable dans Commande) -->
+        <class>ma.opticien.model.Monture</class>
+        <class>ma.opticien.model.Client</class>
+        <class>ma.opticien.model.Commande</class>
+
+        <properties>
+            <!-- Création / mise à jour automatique du schéma H2 -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <!-- Affichage et formatage du SQL généré pour vérification et soutenance -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
