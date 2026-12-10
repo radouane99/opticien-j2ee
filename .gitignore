@@ -1,0 +1,19 @@
+# Maven
+target/
+
+# Eclipse (générés par m2e/WTP à l'import — le projet n'en dépend pas)
+.project
+.classpath
+.settings/
+.metadata/
+bin/
+
+# IntelliJ / VS Code
+.idea/
+*.iml
+.vscode/
+
+# Système
+Thumbs.db
+.DS_Store
+*.log
