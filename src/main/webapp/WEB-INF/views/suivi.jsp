@@ -27,7 +27,7 @@
 
     <c:if test="${not empty erreurAcces}">
         <div class="message erreur">
-            <c:out value="${erreurAcces}"/>
+            <strong>Accès non autorisé :</strong> <c:out value="${erreurAcces}"/>
         </div>
     </c:if>
 
@@ -40,7 +40,8 @@
                 </span>
             </div>
 
-            <div class="message info" style="margin-top: 16px;">
+            <%-- F4 : Message contextuel adapté selon le statut grâce à c:choose --%>
+            <div class="message ${commande.statut == 'COMMANDE_PRETE' ? 'succes' : 'info'}" style="margin-top: 16px;">
                 <c:choose>
                     <c:when test="${commande.statut == 'COMMANDE_ENREGISTREE'}">
                         Votre commande est enregistrée avec une ordonnance valide. Elle attend sa prise en charge par le laboratoire verrier.
@@ -63,12 +64,41 @@
                 </c:choose>
             </div>
 
+            <%-- Frise visuelle chronologique des 5 étapes horodatées --%>
+            <div class="etapes" aria-label="Étapes de fabrication">
+                <div class="etape ${commande.statut.ordre == 1 ? 'courante' : 'terminee'}">
+                    <span class="num">1</span>
+                    <span class="titre">Enregistrée</span>
+                    <span class="horodatage"><c:out value="${commande.dateEnregistrementFormatee}"/></span>
+                </div>
+                <div class="etape ${commande.statut.ordre == 2 ? 'courante' : (commande.statut.ordre > 2 ? 'terminee' : '')}">
+                    <span class="num">2</span>
+                    <span class="titre">Fabrication verres</span>
+                    <span class="horodatage"><c:out value="${commande.dateVerresEnFabricationFormatee}"/></span>
+                </div>
+                <div class="etape ${commande.statut.ordre == 3 ? 'courante' : (commande.statut.ordre > 3 ? 'terminee' : '')}">
+                    <span class="num">3</span>
+                    <span class="titre">Montage</span>
+                    <span class="horodatage"><c:out value="${commande.dateMontageEnCoursFormatee}"/></span>
+                </div>
+                <div class="etape ${commande.statut.ordre == 4 ? 'courante' : (commande.statut.ordre > 4 ? 'terminee' : '')}">
+                    <span class="num">4</span>
+                    <span class="titre">Contrôle qualité</span>
+                    <span class="horodatage"><c:out value="${commande.dateControleQualiteFormatee}"/></span>
+                </div>
+                <div class="etape ${commande.statut.ordre == 5 ? 'terminee' : ''}">
+                    <span class="num">5</span>
+                    <span class="titre">Prête</span>
+                    <span class="horodatage"><c:out value="${commande.dateCommandePreteFormatee}"/></span>
+                </div>
+            </div>
+
             <div class="deux-colonnes" style="margin-top: 16px;">
                 <div>
                     <h3 style="margin-top:0;">Monture &amp; commande</h3>
                     <ul class="liste-infos">
                         <li><strong>Référence commande :</strong> <c:out value="${commande.reference}"/></li>
-                        <li><strong>Date de commande :</strong> <c:out value="${commande.dateCommande}"/></li>
+                        <li><strong>Date de commande :</strong> <c:out value="${commande.dateCommandeFormatee}"/></li>
                         <li><strong>Monture :</strong> <c:out value="${commande.monture.marque}"/> — <c:out value="${commande.monture.modele}"/> (<c:out value="${commande.monture.reference}"/>)</li>
                         <li><strong>Prix :</strong> <fmt:formatNumber value="${commande.monture.prix}" minFractionDigits="2" maxFractionDigits="2"/> MAD</li>
                     </ul>
@@ -95,7 +125,7 @@
                 </div>
             </div>
 
-            <h3>Historique horodaté de fabrication</h3>
+            <h3>Détail chronologique des étapes</h3>
             <table class="tableau">
                 <thead>
                     <tr>
@@ -110,7 +140,7 @@
                         <td>1</td>
                         <td>Commande enregistrée</td>
                         <td><span class="badge ok">Effectuée</span></td>
-                        <td><c:out value="${commande.dateEnregistrement}"/></td>
+                        <td><c:out value="${commande.dateEnregistrementFormatee}"/></td>
                     </tr>
                     <tr>
                         <td>2</td>
@@ -121,7 +151,7 @@
                                 <c:otherwise><span class="aide">En attente</span></c:otherwise>
                             </c:choose>
                         </td>
-                        <td><c:out value="${not empty commande.dateVerresEnFabrication ? commande.dateVerresEnFabrication : '—'}"/></td>
+                        <td><c:out value="${commande.dateVerresEnFabricationFormatee}"/></td>
                     </tr>
                     <tr>
                         <td>3</td>
@@ -132,7 +162,7 @@
                                 <c:otherwise><span class="aide">En attente</span></c:otherwise>
                             </c:choose>
                         </td>
-                        <td><c:out value="${not empty commande.dateMontageEnCours ? commande.dateMontageEnCours : '—'}"/></td>
+                        <td><c:out value="${commande.dateMontageEnCoursFormatee}"/></td>
                     </tr>
                     <tr>
                         <td>4</td>
@@ -143,7 +173,7 @@
                                 <c:otherwise><span class="aide">En attente</span></c:otherwise>
                             </c:choose>
                         </td>
-                        <td><c:out value="${not empty commande.dateControleQualite ? commande.dateControleQualite : '—'}"/></td>
+                        <td><c:out value="${commande.dateControleQualiteFormatee}"/></td>
                     </tr>
                     <tr>
                         <td>5</td>
@@ -154,7 +184,7 @@
                                 <c:otherwise><span class="aide">En attente</span></c:otherwise>
                             </c:choose>
                         </td>
-                        <td><c:out value="${not empty commande.dateCommandePrete ? commande.dateCommandePrete : '—'}"/></td>
+                        <td><c:out value="${commande.dateCommandePreteFormatee}"/></td>
                     </tr>
                 </tbody>
             </table>
@@ -185,7 +215,7 @@
                             <tr>
                                 <td><strong><c:out value="${cmd.reference}"/></strong></td>
                                 <td><c:out value="${cmd.monture.marque}"/> <c:out value="${cmd.monture.modele}"/></td>
-                                <td><c:out value="${cmd.dateCommande}"/></td>
+                                <td><c:out value="${cmd.dateCommandeFormatee}"/></td>
                                 <td><span class="badge ${cmd.statut == 'COMMANDE_PRETE' ? 'ok' : ''}"><c:out value="${cmd.statut.libelle}"/></span></td>
                                 <td><a href="${pageContext.request.contextPath}/suivi?id=${cmd.id}">Voir le suivi</a></td>
                             </tr>

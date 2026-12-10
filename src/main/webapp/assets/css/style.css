@@ -221,6 +221,53 @@ table.tableau { width: 100%; border-collapse: collapse; background: #fff; }
 }
 .badge.ok { background: var(--succes-fond); color: var(--succes); }
 
+/* ---------- Timeline des étapes de fabrication (F4) ---------- */
+.etapes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+.etape {
+    background: var(--gris-clair);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: .85rem;
+}
+.etape .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bordure);
+    color: var(--bleu-nuit);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.etape .titre { font-weight: 600; display: block; }
+.etape .horodatage { color: var(--gris); font-size: .75rem; margin-top: 4px; display: block; }
+.etape.terminee {
+    background: var(--succes-fond);
+    border-color: var(--succes);
+}
+.etape.terminee .num {
+    background: var(--succes);
+    color: #fff;
+}
+.etape.courante {
+    background: var(--bleu-clair);
+    border-color: var(--bleu);
+    box-shadow: 0 0 0 2px rgba(47, 111, 159, .18);
+}
+.etape.courante .num {
+    background: var(--bleu);
+    color: #fff;
+}
+
 /* ---------- Divers ---------- */
 .deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .liste-infos { list-style: none; padding: 0; margin: 0; }
@@ -228,6 +275,7 @@ table.tableau { width: 100%; border-collapse: collapse; background: #fff; }
 .liste-infos li:last-child { border-bottom: none; }
 
 @media (max-width: 760px) {
+    .etapes { grid-template-columns: 1fr; }
     .deux-colonnes { grid-template-columns: 1fr; }
     .heros { padding: 28px 20px; }
     h1 { font-size: 1.5rem; }

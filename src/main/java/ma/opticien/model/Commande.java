@@ -18,6 +18,7 @@ import jakarta.persistence.UniqueConstraint;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Entité JPA représentant une commande de lunettes passée par un {@link Client}
@@ -32,6 +33,7 @@ import java.time.LocalDateTime;
 public class Commande implements Serializable {
 
     private static final long serialVersionUID = 1L;
+    private static final DateTimeFormatter FORMAT_FR = DateTimeFormatter.ofPattern("dd/MM/yyyy 'à' HH:mm");
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -271,6 +273,34 @@ public class Commande implements Serializable {
 
     public void setDateCommandePrete(LocalDateTime dateCommandePrete) {
         this.dateCommandePrete = dateCommandePrete;
+    }
+
+    public String getDateCommandeFormatee() {
+        return formater(dateCommande);
+    }
+
+    public String getDateEnregistrementFormatee() {
+        return formater(dateEnregistrement);
+    }
+
+    public String getDateVerresEnFabricationFormatee() {
+        return formater(dateVerresEnFabrication);
+    }
+
+    public String getDateMontageEnCoursFormatee() {
+        return formater(dateMontageEnCours);
+    }
+
+    public String getDateControleQualiteFormatee() {
+        return formater(dateControleQualite);
+    }
+
+    public String getDateCommandePreteFormatee() {
+        return formater(dateCommandePrete);
+    }
+
+    private static String formater(LocalDateTime dt) {
+        return dt != null ? dt.format(FORMAT_FR) : "—";
     }
 
     @Override

@@ -126,5 +126,6 @@
 </main>
 
 <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>
+<script src="${pageContext.request.contextPath}/assets/js/app.js" defer></script>
 </body>
 </html>
