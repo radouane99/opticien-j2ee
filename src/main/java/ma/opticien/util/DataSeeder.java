@@ -107,7 +107,7 @@ public final class DataSeeder {
                 LocalDateTime maintenant = LocalDateTime.now().withSecond(0).withNano(0);
 
                 // 3. Cinq commandes de démonstration couvrant les 5 statuts de fabrication
-                // Commande 1 (Salma Alaoui) : COMMANDE_PRETE (les 5 étapes horodatées)
+                // Commande 1 (Radouane EL-ASRI) : COMMANDE_PRETE (les 5 étapes horodatées)
                 Ordonnance ord1 = new Ordonnance(
                                 new BigDecimal("-1.75"), new BigDecimal("-0.50"), 90,
                                 new BigDecimal("-1.50"), new BigDecimal("-0.25"), 85,
@@ -119,7 +119,7 @@ public final class DataSeeder {
                 cmd1.avancerEtape(StatutFabrication.COMMANDE_PRETE, maintenant.minusDays(2));
                 commandeDAO.save(cmd1);
 
-                // Commande 2 (Salma Alaoui) : MONTAGE_EN_COURS (3 étapes horodatées)
+                // Commande 2 (Radouane EL-ASRI) : MONTAGE_EN_COURS (3 étapes horodatées)
                 Ordonnance ord2 = new Ordonnance(
                                 new BigDecimal("-1.75"), new BigDecimal("-0.50"), 90,
                                 new BigDecimal("-1.50"), new BigDecimal("-0.25"), 85,
@@ -129,7 +129,7 @@ public final class DataSeeder {
                 cmd2.avancerEtape(StatutFabrication.MONTAGE_EN_COURS, maintenant.minusDays(1).plusHours(2));
                 commandeDAO.save(cmd2);
 
-                // Commande 3 (Salma Alaoui) : VERRES_EN_FABRICATION (2 étapes horodatées)
+                // Commande 3 (Radouane EL-ASRI) : VERRES_EN_FABRICATION (2 étapes horodatées)
                 Ordonnance ord3 = new Ordonnance(
                                 new BigDecimal("-1.25"), BigDecimal.ZERO, null,
                                 new BigDecimal("-1.00"), BigDecimal.ZERO, null,
