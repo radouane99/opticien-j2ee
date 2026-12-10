@@ -24,6 +24,8 @@
 
         <!-- Versions -->
         <jakartaee.version>11.0.0</jakartaee.version>
+        <jstl-api.version>3.0.0</jstl-api.version>
+        <jstl-impl.version>3.0.1</jstl-impl.version>
         <junit.version>5.11.4</junit.version>
     </properties>
 
@@ -37,6 +39,21 @@
             <groupId>jakarta.platform</groupId>
             <artifactId>jakarta.jakartaee-web-api</artifactId>
             <version>${jakartaee.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Descripteurs TLD JSTL (jakarta.tags.core / jakarta.tags.fmt) pour la validation JSP dans Eclipse.
+             Scope "provided" : WildFly 42 fournit déjà l'implémentation JSTL, rien n'est copié dans le WAR. -->
+        <dependency>
+            <groupId>jakarta.servlet.jsp.jstl</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+            <version>${jstl-api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.web</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+            <version>${jstl-impl.version}</version>
             <scope>provided</scope>
         </dependency>
 
