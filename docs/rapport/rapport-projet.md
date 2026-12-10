@@ -195,18 +195,22 @@ Chaque écriture (`save`, `update`, `CommandeService.creerCommande`) ouvre une t
 
 ## 11. Captures d'écran authentiques
 
-### CP1 — Squelette Maven WAR et déploiement WildFly 42
-![Build Maven](../screenshots/CP1-maven/03-build-maven-success.png)
-![Déploiement WildFly](../screenshots/CP1-maven/04-deploiement-wildfly.png)
+### CP1 — Squelette Maven WAR et déploiement WildFly dans Eclipse IDE
+![Structure Eclipse](../screenshots/CP1-maven/01-structure-projet.png)
+![Build Maven Eclipse](../screenshots/CP1-maven/03-build-maven-success.png)
+![Déploiement WildFly Eclipse](../screenshots/CP1-maven/04-deploiement-wildfly.png)
 ![Application déployée](../screenshots/CP1-maven/05-application-deployee-navigateur.png)
 
-### CP2 — Entités JPA et tables H2 générées par Hibernate
+### CP2 — Entités JPA et persistence.xml dans Eclipse IDE
+![Entité Monture](../screenshots/CP2-entities/01-entite-monture.png)
+![Entité Commande](../screenshots/CP2-entities/03-entite-commande.png)
+![Ordonnance embarquée](../screenshots/CP2-entities/04-embeddable-ordonnance.png)
 ![persistence.xml](../screenshots/CP2-entities/05-persistence-xml.png)
-![Tables H2 DDL](../screenshots/CP2-entities/06-tables-h2-hibernate-ddl.png)
 
-### CP3 — DAO et requêtes SQL générées depuis JPQL
+### CP3 — DAO et requêtes JPQL paramétrées dans Eclipse IDE
 ![MontureDAO](../screenshots/CP3-dao-jpql/01-monture-dao-jpql.png)
-![SQL Hibernate JPQL](../screenshots/CP3-dao-jpql/04-sql-genere-hibernate-jpql.png)
+![ClientDAO](../screenshots/CP3-dao-jpql/02-client-dao-jpql.png)
+![CommandeDAO](../screenshots/CP3-dao-jpql/03-commande-dao-transactions.png)
 
 ### CP4 — Catalogue des montures et filtrage par prix
 ![Catalogue](../screenshots/CP4-catalogue/01-catalogue-montures.png)
@@ -249,7 +253,7 @@ Chaque écriture (`save`, `update`, `CommandeService.creerCommande`) ouvre une t
 | 15 | Tests unitaires JUnit 5 (`mvn test`) | ✅ Validé | 9/9 tests passés (modèle, prix, ordonnance, PBKDF2) |
 | 16 | Construction WAR (`mvn clean package`) | ✅ Validé | `target/opticien-j2ee.war` généré avec `persistence.xml` |
 | 17 | Déploiement WildFly 42 + datasource `ExampleDS` | ✅ Validé | `opticien-j2ee.war.deployed` + `test-connection-in-pool = true` |
-| 18 | Compatibilité Eclipse IDE (m2e / WTP) | ✅ Vérifié (structure & facettes) | Facettes `java 17` + `jst.web 6.0` générées ; lancement dans l'interface Eclipse décrit dans `LISEZMOI.md` |
+| 18 | Importation et exécution dans Eclipse IDE (m2e / WTP / WildFly) | ✅ Validé | 0 erreur, 9/9 tests `BUILD SUCCESS`, `WildFly 27+ [Started, Synchronized]` (`CP1/01`, `CP1/03`, `CP1/04`, `CP6/05`) |
 
 ---
 

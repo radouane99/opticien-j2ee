@@ -30,20 +30,12 @@
     </properties>
 
     <dependencies>
-        <!--
-          API Jakarta EE 11 Web Profile : Servlet 6.1, JSP 4.0, JSTL 3.0, EL 6.0, Persistence (JPA) 3.2.
-          Scope "provided" : WildFly 42 fournit déjà ces API (et Hibernate 7 comme implémentation JPA,
-          ainsi que l'implémentation JSTL). Elles ne sont donc PAS copiées dans le WAR.
-        -->
         <dependency>
             <groupId>jakarta.platform</groupId>
             <artifactId>jakarta.jakartaee-web-api</artifactId>
             <version>${jakartaee.version}</version>
             <scope>provided</scope>
         </dependency>
-
-        <!-- Descripteurs TLD JSTL (jakarta.tags.core / jakarta.tags.fmt) pour la validation JSP dans Eclipse.
-             Scope "provided" : WildFly 42 fournit déjà l'implémentation JSTL, rien n'est copié dans le WAR. -->
         <dependency>
             <groupId>jakarta.servlet.jsp.jstl</groupId>
             <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
@@ -56,8 +48,6 @@
             <version>${jstl-impl.version}</version>
             <scope>provided</scope>
         </dependency>
-
-        <!-- Tests unitaires (règles métier : validation d'ordonnance, hachage, cycle de fabrication) -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -67,6 +57,8 @@
     </dependencies>
 
     <build>
+        <!-- Objectif par défaut : permet de lancer "Maven build" dans Eclipse même sans saisir de goal -->
+        <defaultGoal>clean package</defaultGoal>
         <!-- Nom du WAR => contexte de déploiement : http://localhost:8080/opticien-j2ee/ -->
         <finalName>opticien-j2ee</finalName>
         <plugins>
